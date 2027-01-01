@@ -1,81 +1,23 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VOGUE | Premium Fashion</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#111111">
+  <title>VOGUE | Premium Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header class="navbar">
-        <div class="logo">VOGUE</div>
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="O que você procura?" oninput="filtrarBusca()">
-            <i class="fa-solid fa-magnifying-glass"></i>
-        </div>
-        <div class="header-actions">
-            <button class="icon-btn"><i class="fa-regular fa-user"></i></button>
-            <button class="icon-btn" onclick="mostrarCarrinho()">
-                <i class="fa-solid fa-bag-shopping"></i>
-                <span id="cart-count">0</span>
-            </button>
-        </div>
-    </header>
-
-    <div class="categories-bar">
-        <button class="cat-btn active" onclick="filtrarCategoria('all')">Ver Tudo</button>
-        <button class="cat-btn" onclick="filtrarCategoria('women\'s clothing')">Feminino</button>
-        <button class="cat-btn" onclick="filtrarCategoria('men\'s clothing')">Masculino</button>
-        <button class="cat-btn" onclick="filtrarCategoria('jewelery')">Acessórios</button>
-    </div>
-
-    <main class="container">
-        <div id="produtosContainer" class="product-grid">
-            </div>
-    </main>
-
-    <div id="carrinhoOverlay" class="overlay" onclick="fecharCarrinho()"></div>
-    <aside id="carrinhoLateral" class="cart-sidebar">
-        <div class="cart-header">
-            <h3>Sua Sacola</h3>
-            <button class="close-btn" onclick="fecharCarrinho()">&times;</button>
-        </div>
-        <div id="itensCarrinho" class="cart-body"></div>
-        <div class="cart-footer">
-            <div class="total-container">
-                <span>Subtotal</span>
-                <span id="totalCarrinho">R$ 0,00</span>
-            </div>
-            <button class="btn-checkout" onclick="abrirCheckout()">FINALIZAR COMPRA</button>
-        </div>
-    </aside>
-
-    <div id="checkoutModal" class="checkout-overlay">
-        <div class="checkout-card">
-            <h2>Pagamento Seguro</h2>
-            <form onsubmit="processarPagamento(event)">
-                <div class="input-group">
-                    <label>Número do Cartão</label>
-                    <input type="text" placeholder="0000 0000 0000 0000" required>
-                </div>
-                <div class="form-row">
-                    <div class="input-group">
-                        <label>Validade</label>
-                        <input type="text" placeholder="MM/AA" required>
-                    </div>
-                    <div class="input-group">
-                        <label>CVV</label>
-                        <input type="text" placeholder="123" required>
-                    </div>
-                </div>
-                <button type="submit" class="btn-pay">CONFIRMAR PAGAMENTO</button>
-                <button type="button" class="btn-cancel" onclick="fecharCheckout()">Cancelar</button>
-            </form>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
-</body>
-</html>
+<header class="navbar"><a class="logo" href="#">VOGUE<span>.</span></a><div class="search-box"><input type="search" id="searchInput" placeholder="Busque peças, acessórios..." aria-label="Buscar produtos"><i class="fa-solid fa-magnifying-glass"></i></div><div class="header-actions"><button class="icon-btn" onclick="mostrarCarrinho()" aria-label="Abrir sacola"><i class="fa-solid fa-bag-shopping"></i><span id="cart-count">0</span></button></div></header>
+<section class="hero"><div class="hero-copy"><span class="eyebrow">CURADORIA • ESTILO • ATITUDE</span><h1>Vista sua<br><em>essência.</em></h1><p>Uma seleção de moda e acessórios para expressar quem você é.</p><a href="#colecao" class="hero-link">EXPLORAR COLEÇÃO <i class="fa-solid fa-arrow-right"></i></a></div><div class="hero-image" role="img" aria-label="Editorial de moda"></div></section>
+<main class="container" id="colecao"><div class="section-heading"><div><span class="eyebrow">A SELEÇÃO VOGUE</span><h2>Novos favoritos</h2></div><p id="resultCount" aria-live="polite"></p></div>
+<nav class="categories-bar" aria-label="Categorias"><button class="cat-btn active" data-category="all">Ver tudo</button><button class="cat-btn" data-category="feminino">Feminino</button><button class="cat-btn" data-category="masculino">Masculino</button><button class="cat-btn" data-category="acessorios">Acessórios</button></nav>
+<div id="produtosContainer" class="product-grid"><p class="loading">Preparando sua vitrine...</p></div></main>
+<footer><span class="logo">VOGUE<span>.</span></span><p>Moda é a maneira de dizer quem você é sem precisar falar.</p><small>Coleção conceitual VOGUE • Imagens externas do Unsplash</small></footer>
+<div id="carrinhoOverlay" class="overlay" onclick="fecharCarrinho()"></div>
+<aside id="carrinhoLateral" class="cart-sidebar" aria-label="Sua sacola" aria-hidden="true"><div class="cart-header"><div><span class="eyebrow">SELEÇÃO VOGUE</span><h2>Sua sacola <span id="cart-title-count"></span></h2></div><button class="close-btn" onclick="fecharCarrinho()" aria-label="Fechar sacola">&times;</button></div><div id="itensCarrinho" class="cart-body"></div>
+<div class="cart-footer"><div class="shipping-note"><i class="fa-solid fa-truck"></i> Frete grátis em compras acima de R$ 499,00</div><div class="total-line"><span>Subtotal</span><strong id="subtotalCarrinho">R$ 0,00</strong></div><div class="total-line"><span>Entrega</span><strong id="freteCarrinho">R$ 0,00</strong></div><div class="total-line grand-total"><span>Total</span><strong id="totalCarrinho">R$ 0,00</strong></div><button class="btn-checkout" onclick="abrirCheckout()">CONTINUAR PARA ENTREGA <i class="fa-solid fa-arrow-right"></i></button><button class="continue-shopping" onclick="fecharCarrinho()">Continuar comprando</button></div></aside>
+<div id="checkoutModal" class="checkout-overlay" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle"><div class="checkout-card"><button class="close-btn checkout-close" type="button" onclick="fecharCheckout()" aria-label="Fechar">&times;</button><span class="eyebrow">QUASE SEU</span><h2 id="checkoutTitle">Finalizar pedido</h2><p class="checkout-intro">Informe os dados de entrega e escolha como deseja pagar.</p><div class="checkout-summary" id="checkoutSummary"></div>
+<form id="checkoutForm"><div class="input-group"><label for="customerName">Nome completo</label><input id="customerName" name="name" autocomplete="name" required minlength="3" placeholder="Seu nome"></div><div class="form-row"><div class="input-group"><label for="customerEmail">E-mail</label><input id="customerEmail" name="email" type="email" autocomplete="email" required placeholder="voce@email.com"></div><div class="input-group"><label for="customerPhone">Telefone</label><input id="customerPhone" name="phone" type="tel" autocomplete="tel" required placeholder="(00) 00000-0000"></div></div><div class="input-group"><label for="customerAddress">Endereço completo</label><input id="customerAddress" name="address" autocomplete="street-address" required placeholder="Rua, número, complemento"></div><div class="form-row"><div class="input-group"><label for="customerCity">Cidade</label><input id="customerCity" name="city" required placeholder="Cidade"></div><div class="input-group"><label for="customerZip">CEP</label><input id="customerZip" name="zip" inputmode="numeric" required minlength="8" maxlength="9" placeholder="00000-000"></div></div><div class="input-group"><label for="paymentMethod">Forma de pagamento</label><select id="paymentMethod" name="payment" required><option value="">Selecione</option><option value="Pix (simulado)">Pix</option><option value="Cartão na entrega (simulado)">Cartão na entrega</option><option value="Boleto (simulado)">Boleto</option></select></div><p class="demo-notice"><i class="fa-solid fa-shield-halved"></i> Ambiente demonstrativo: nenhum pagamento real será cobrado. Não informe dados de cartão.</p><button type="submit" class="btn-pay">CONFIRMAR PEDIDO <i class="fa-solid fa-arrow-right"></i></button></form></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><script src="script.js"></script>
+</body></html>
